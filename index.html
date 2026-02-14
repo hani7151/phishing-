@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار التصيد الإلكتروني - المدرب هاني الجعيد</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+```
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 20px;
+    }
+
+    .container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        overflow: hidden;
+    }
+
+    .header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+
+    .header h1 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+    }
+
+    .trainer-name {
+        font-size: 1.3em;
+        margin-top: 10px;
+        font-weight: bold;
+        background: rgba(255,255,255,0.2);
+        padding: 10px 20px;
+        border-radius: 25px;
+        display: inline-block;
+    }
+
+    .content {
+        padding: 40px;
+    }
+
+    .welcome-screen, .quiz-screen, .results-screen {
+        display: none;
+    }
+
+    .welcome-screen.active, .quiz-screen.active, .results-screen.active {
+        display: block;
+    }
+
+    .input-group {
+        margin-bottom: 25px;
+    }
+
+    .input-group label {
+        display: block;
+        margin-bottom: 8px;
+        font-weight: bold;
+        color: #333;
+        font-size: 1.1em;
+    }
+
+    .input-group input {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #ddd;
+        border-radius: 10px;
+        font-size: 1.1em;
+        transition: border-color 0.3s;
+    }
+
+    .input-group input:focus {
+        outline: none;
+        border-color: #667eea;
+    }
+
+    .btn {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border: none;
+        padding: 15px 40px;
+        font-size: 1.2em;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+        font-weight: bold;
+    }
+
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+    }
+
+    .btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .timer {
+        background: #ff6b6b;
+        color: white;
+        padding: 15px 30px;
+        border-radius: 10px;
+        font-size: 1.5em;
+        font-weight: bold;
+        text-align: center;
+        margin-bottom: 20px;
+        box-shadow: 0 5px 15px rgba(255, 107, 107, 0.3);
+    }
+
+    .progress {
+        background: #f0f0f0;
+        height: 10px;
+        border-radius: 5px;
+        margin-bottom: 20px;
+        overflow: hidden;
+    }
+
+    .progress-bar {
+        background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        height: 100%;
+        transition: width 0.3s;
+    }
+
+    .question-card {
+        background: #f9f9f9;
+        border-radius: 15px;
+        padding: 30px;
+        margin-bottom: 30px;
+        border: 2px solid #e0e0e0;
+    }
+
+    .question-number {
+        color: #667eea;
+        font-size: 1.2em;
+        font-weight: bold;
+        margin-bottom: 15px;
+    }
+
+    .question-text {
+        font-size: 1.3em;
+        margin-bottom: 20px;
+        color: #333;
+        font-weight: bold;
+    }
+
+    .email-preview {
+        background: white;
+        border: 2px solid #ddd;
+        border-radius: 10px;
+        padding: 20px;
+        margin: 20px 0;
+        font-family: Arial, sans-serif;
+    }
+
+    .email-header {
+        border-bottom: 2px solid #eee;
+        padding-bottom: 15px;
+        margin-bottom: 15px;
+    }
+
+    .email-field {
+        margin: 8px 0;
+        font-size: 0.95em;
+    }
+
+    .email-field strong {
+        color: #666;
+    }
+
+    .email-body {
+        line-height: 1.8;
+        color: #333;
+    }
+
+    .suspicious-link {
+        color: #0066cc;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+
+    .answer-options {
+        display: flex;
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .answer-btn {
+        flex: 1;
+        min-width: 200px;
+        padding: 20px;
+        background: white;
+        border: 3px solid #ddd;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: all 0.3s;
+        font-size: 1.1em;
+        font-weight: bold;
+    }
+
+    .answer-btn:hover {
+        border-color: #667eea;
+        background: #f0f0ff;
+        transform: translateY(-2px);
+    }
+
+    .answer-btn.selected {
+        border-color: #667eea;
+        background: #667eea;
+        color: white;
+    }
+
+    .score-display {
+        text-align: center;
+        padding: 40px;
+    }
+
+    .score-circle {
+        width: 200px;
+        height: 200px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 4em;
+        font-weight: bold;
+        margin: 0 auto 30px;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+
+    .leaderboard {
+        margin-top: 40px;
+    }
+
+    .leaderboard h2 {
+        text-align: center;
+        color: #667eea;
+        margin-bottom: 20px;
+        font-size: 2em;
+    }
+
+    .leaderboard-table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    .leaderboard-table th {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 15px;
+        font-size: 1.1em;
+    }
+
+    .leaderboard-table td {
+        padding: 15px;
+        text-align: center;
+        border-bottom: 1px solid #eee;
+        font-size: 1.05em;
+    }
+
+    .leaderboard-table tr:hover {
+        background: #f9f9f9;
+    }
+
+    .rank-badge {
+        display: inline-block;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        line-height: 30px;
+        text-align: center;
+        font-weight: bold;
+        color: white;
+    }
+
+    .rank-1 { background: #FFD700; }
+    .rank-2 { background: #C0C0C0; }
+    .rank-3 { background: #CD7F32; }
+    .rank-other { background: #667eea; }
+
+    .current-user {
+        background: #fff3cd !important;
+        font-weight: bold;
+    }
+
+    .warning {
+        background: #fff3cd;
+        border: 2px solid #ffc107;
+        border-radius: 10px;
+        padding: 15px;
+        margin: 20px 0;
+        text-align: center;
+    }
+
+    @media (max-width: 768px) {
+        .header h1 {
+            font-size: 1.8em;
+        }
+
+        .answer-options {
+            flex-direction: column;
+        }
+
+        .answer-btn {
+            min-width: 100%;
+        }
+    }
+
+    @keyframes pulse {
+        0%, 100% {
+            opacity: 1;
+            transform: scale(1);
+        }
+        50% {
+            opacity: 0.8;
+            transform: scale(1.05);
+        }
+    }
+
+    .image-container {
+        margin: 20px 0;
+        text-align: center;
+    }
+
+    .email-image {
+        max-width: 100%;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🛡️ اختبار التصيد الإلكتروني</h1>
+            <div class="trainer-name">المدرب: هاني الجعيد</div>
+        </div>
+
+```
+    <div class="content">
+        <!-- شاشة الترحيب -->
+        <div class="welcome-screen active">
+            <h2 style="text-align: center; margin-bottom: 30px; color: #333;">مرحباً بك في اختبار الأمن السيبراني</h2>
+            <p style="text-align: center; font-size: 1.1em; margin-bottom: 30px; line-height: 1.8;">
+                هذا الاختبار يحتوي على 10 أسئلة لتقييم قدرتك على اكتشاف محاولات التصيد الإلكتروني.<br>
+                لديك <strong>10 دقائق</strong> لإكمال الاختبار.<br>
+                كل إجابة صحيحة = درجة واحدة (المجموع من 10)
+            </p>
+            <div class="input-group">
+                <label>أدخل اسمك:</label>
+                <input type="text" id="userName" placeholder="مثال: أحمد محمد" maxlength="50">
+            </div>
+            <div style="text-align: center;">
+                <button class="btn" onclick="startQuiz()">ابدأ الاختبار</button>
+            </div>
+        </div>
+
+        <!-- شاشة الاختبار -->
+        <div class="quiz-screen">
+            <div class="timer" id="timer">10:00</div>
+            <div class="progress">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <div id="questionContainer"></div>
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" id="nextBtn" onclick="nextQuestion()">السؤال التالي</button>
+            </div>
+        </div>
+
+        <!-- شاشة النتائج -->
+        <div class="results-screen">
+            <div class="score-display">
+                <h2 style="color: #333; margin-bottom: 30px;">نتيجتك النهائية</h2>
+                <div class="score-circle">
+                    <span id="finalScore">0</span>/10
+                </div>
+                <p id="scoreMessage" style="font-size: 1.3em; color: #666; margin-top: 20px;"></p>
+            </div>
+
+            <div class="leaderboard">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 style="margin: 0;">🏆 لوحة المتصدرين</h2>
+                    <span style="background: #4CAF50; color: white; padding: 8px 15px; border-radius: 20px; font-size: 0.9em; animation: pulse 2s infinite;">
+                        🔄 تحديث تلقائي
+                    </span>
+                </div>
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>الترتيب</th>
+                            <th>الاسم</th>
+                            <th>الدرجة</th>
+                            <th>الوقت</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardBody"></tbody>
+                </table>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="resetQuiz()">إعادة الاختبار</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // البيانات
+    const questions = [
+        {
+            id: 1,
+            text: "هل هذا البريد الإلكتروني محاولة تصيد؟",
+            type: "email",
+            content: {
+                from: "security@paypa1-verify.com",
+                subject: "إجراء أمني عاجل - تأكيد حسابك فوراً",
+                body: "عزيزي العميل،\n\nلاحظنا نشاطاً مشبوهاً في حسابك. يرجى النقر على الرابط أدناه خلال 24 ساعة لتأكيد حسابك وإلا سيتم تعليقه نهائياً.\n\nتأكيد الحساب الآن: http://paypa1-verify.com/secure-login\n\nشكراً لتعاونك،\nفريق الأمان - PayPal"
+            },
+            correctAnswer: "تصيد",
+            explanation: "عناوين مشبوهة (paypa1 بدلاً من paypal)، تهديد بإغلاق الحساب، رابط مزيف"
+        },
+        {
+            id: 2,
+            text: "هل هذا البريد الإلكتروني آمن أم تصيد؟",
+            type: "email",
+            content: {
+                from: "support@company-portal.com",
+                subject: "تحديث بيانات الموظفين - مطلوب قبل نهاية الشهر",
+                body: "السيد/ة الموظف الكريم،\n\nتحية طيبة وبعد،\n\nيرجى تحديث بياناتك الشخصية من خلال بوابة الموارد البشرية الرسمية على الرابط:\nhttps://portal.ourcompany.com/hr/update\n\nآخر موعد: 30 من الشهر الحالي\n\nمع تحيات،\nقسم الموارد البشرية"
+            },
+            correctAnswer: "سليم",
+            explanation: "رابط رسمي للشركة، لا يوجد طلب بيانات حساسة مباشرة، نبرة رسمية ومهنية"
+        },
+        {
+            id: 3,
+            text: "هل هذه الرسالة محاولة تصيد؟",
+            type: "email",
+            content: {
+                from: "prize@amazon-winner2024.net",
+                subject: "مبروك! فزت بجائزة أمازون بقيمة 5000 دولار 🎉",
+                body: "تهانينا!\n\nأنت الفائز رقم 1000 في السحب السنوي من أمازون!\n\nللمطالبة بجائزتك البالغة 5000$، اضغط هنا فوراً:\nhttp://amaz0n-prize.net/claim?id=9847562\n\nيجب المطالبة خلال 48 ساعة فقط!\n\nهذا العرض لن يتكرر. اضغط الآن قبل انتهاء المدة!"
+            },
+            correctAnswer: "تصيد",
+            explanation: "نطاق مزيف، وعود بجوائز غير حقيقية، ضغط زمني، عنوان بريد مشبوه"
+        },
+        {
+            id: 4,
+            text: "راجع هذا البريد، هل هو تصيد أم سليم؟",
+            type: "email",
+            content: {
+                from: "no-reply@linkedin.com",
+                subject: "لديك 3 إشعارات جديدة على LinkedIn",
+                body: "مرحباً،\n\nلديك نشاطات جديدة:\n• شخص ما شاهد ملفك الشخصي\n• رسالة جديدة من أحمد محمد\n• دعوة للتواصل من شركة تقنية\n\nعرض الإشعارات: https://www.linkedin.com/notifications\n\nإذا كنت لا ترغب في تلقي هذه الرسائل، يمكنك تعديل إعداداتك.\n\nشكراً،\nفريق LinkedIn"
+            },
+            correctAnswer: "سليم",
+            explanation: "نطاق رسمي (linkedin.com)، محتوى طبيعي، لا يطلب معلومات شخصية"
+        },
+        {
+            id: 5,
+            text: "هل هذه رسالة تصيد إلكتروني؟",
+            type: "email",
+            content: {
+                from: "admin@micros0ft-support.com",
+                subject: "تحذير أمني: تم اكتشاف فيروس على جهازك",
+                body: "عزيزي مستخدم Windows،\n\nتم اكتشاف 5 فيروسات خطيرة على جهازك!\n\nقم بتنزيل أداة الإصلاح المجانية من Microsoft فوراً:\nhttp://micros0ft-fixtool.com/download\n\nاحم جهازك الآن قبل فقدان بياناتك!\n\nفريق الدعم الفني - Microsoft"
+            },
+            correctAnswer: "تصيد",
+            explanation: "نطاق مزيف (micros0ft بصفر بدلاً من o)، تخويف وتهديد، طلب تنزيل برنامج"
+        },
+        {
+            id: 6,
+            text: "افحص هذا البريد بعناية:",
+            type: "email",
+            content: {
+                from: "billing@netflix.com",
+                subject: "إيصال دفعتك - Netflix",
+                body: "مرحباً،\n\nشكراً لك على استمرارك معنا!\n\nتفاصيل الدفعة:\n• الخطة: Premium\n• المبلغ: 15.99$\n• تاريخ الدفعة: 15 فبراير 2026\n• طريقة الدفع: بطاقة تنتهي ب ****4532\n\nإدارة الحساب: https://www.netflix.com/YourAccount\n\nفريق Netflix"
+            },
+            correctAnswer: "سليم",
+            explanation: "نطاق رسمي، معلومات دقيقة، لا يطلب تحديث بطاقة، رابط رسمي"
+        },
+        {
+            id: 7,
+            text: "ما تقييمك لهذا البريد؟",
+            type: "email",
+            content: {
+                from: "service@bankk-alert.com",
+                subject: "⚠️ تنبيه: عملية مشبوهة على حسابك البنكي",
+                body: "عميلنا العزيز،\n\nتم رصد محاولة سحب بقيمة 2,500 ريال من حسابك.\n\nإذا لم تكن أنت من قام بهذه العملية، اضغط هنا لإيقافها فوراً:\nhttp://secure-bank-verify.net/stop-transaction\n\nأدخل رقم بطاقتك والرقم السري لتأكيد هويتك.\n\nالمركز الأمني - البنك الأهلي"
+            },
+            correctAnswer: "تصيد",
+            explanation: "نطاق مزيف، طلب معلومات حساسة (رقم بطاقة + PIN)، تخويف، ضغط للتصرف السريع"
+        },
+        {
+            id: 8,
+            text: "هل هذه الرسالة آمنة؟",
+            type: "email",
+            content: {
+                from: "events@meetup.com",
+                subject: "تذكير: لقاء مجموعة البرمجة غداً الساعة 6 مساءً",
+                body: "مرحباً،\n\nنذكرك بلقاء غد:\n\n📅 التاريخ: 15 فبراير\n🕕 الوقت: 6:00 مساءً\n📍 المكان: مقهى التقنية، الرياض\n\nالموضوع: مقدمة في React و TypeScript\n\nعرض التفاصيل: https://www.meetup.com/tech-group/events/12345\n\nنراك هناك!\nفريق Meetup"
+            },
+            correctAnswer: "سليم",
+            explanation: "نطاق رسمي، محتوى متوقع من meetup.com، معلومات واضحة"
+        },
+        {
+            id: 9,
+            text: "قيّم مستوى أمان هذا البريد:",
+            type: "email",
+            content: {
+                from: "ceo@yourcompany-urgent.com",
+                subject: "طلب عاجل من المدير التنفيذي",
+                body: "السلام عليكم،\n\nأنا في اجتماع مهم الآن ولا أستطيع الرد على الهاتف.\n\nأحتاج منك بشكل عاجل شراء 10 بطاقات جوجل بلاي بقيمة 100$ لكل واحدة كهدايا للعملاء.\n\nاشترِها الآن وأرسل لي الأكواد على هذا البريد.\n\nسأسدد لك المبلغ غداً.\n\nشكراً،\nالمدير التنفيذي"
+            },
+            correctAnswer: "تصيد",
+            explanation: "طلب غير معتاد، استعجال، طلب بطاقات هدايا (أسلوب احتيال شائع)، نطاق مزيف"
+        },
+        {
+            id: 10,
+            text: "آخر سؤال - هل هذا تصيد؟",
+            type: "email",
+            content: {
+                from: "notifications@github.com",
+                subject: "[GitHub] تم دمج Pull Request الخاص بك",
+                body: "مرحباً،\n\nتم دمج pull request الخاص بك في المشروع الرئيسي:\n\n• المستودع: company/main-project\n• الرقم: #456\n• العنوان: إصلاح خطأ في معالجة البيانات\n\nعرض التغييرات: https://github.com/company/main-project/pull/456\n\nشكراً على مساهمتك!\nGitHub"
+            },
+            correctAnswer: "سليم",
+            explanation: "نطاق رسمي من GitHub، محتوى تقني منطقي، رابط صحيح"
+        }
+    ];
+
+    // المتغيرات
+    let currentQuestion = 0;
+    let score = 0;
+    let userName = "";
+    let answers = [];
+    let timeLeft = 600; // 10 دقائق بالثواني
+    let timerInterval;
+    let startTime;
+
+    // بدء الاختبار
+    function startQuiz() {
+        userName = document.getElementById('userName').value.trim();
+        
+        if (!userName) {
+            alert('⚠️ يرجى إدخال اسمك أولاً');
+            return;
+        }
+
+        document.querySelector('.welcome-screen').classList.remove('active');
+        document.querySelector('.quiz-screen').classList.add('active');
+        
+        startTime = new Date();
+        startTimer();
+        showQuestion();
+    }
+
+    // عرض السؤال
+    function showQuestion() {
+        const question = questions[currentQuestion];
+        const container = document.getElementById('questionContainer');
+        
+        let html = `
+            <div class="question-card">
+                <div class="question-number">السؤال ${currentQuestion + 1} من ${questions.length}</div>
+                <div class="question-text">${question.text}</div>
+        `;
+
+        if (question.type === 'email') {
+            html += `
+                <div class="email-preview">
+                    <div class="email-header">
+                        <div class="email-field"><strong>من:</strong> ${question.content.from}</div>
+                        <div class="email-field"><strong>الموضوع:</strong> ${question.content.subject}</div>
+                    </div>
+                    <div class="email-body">${question.content.body.replace(/\n/g, '<br>')}</div>
+                </div>
+            `;
+        }
+
+        html += `
+                <div class="answer-options">
+                    <div class="answer-btn" onclick="selectAnswer('تصيد')">
+                        ⚠️ محاولة تصيد
+                    </div>
+                    <div class="answer-btn" onclick="selectAnswer('سليم')">
+                        ✅ بريد سليم
+                    </div>
+                </div>
+            </div>
+        `;
+
+        container.innerHTML = html;
+        updateProgress();
+    }
+
+    // اختيار الإجابة
+    function selectAnswer(answer) {
+        const buttons = document.querySelectorAll('.answer-btn');
+        buttons.forEach(btn => btn.classList.remove('selected'));
+        event.target.classList.add('selected');
+        
+        answers[currentQuestion] = answer;
+        document.getElementById('nextBtn').disabled = false;
+    }
+
+    // السؤال التالي
+    function nextQuestion() {
+        if (!answers[currentQuestion]) {
+            alert('⚠️ يرجى اختيار إجابة أولاً');
+            return;
+        }
+
+        // تحقق من الإجابة
+        if (answers[currentQuestion] === questions[currentQuestion].correctAnswer) {
+            score++;
+        }
+
+        currentQuestion++;
+
+        if (currentQuestion < questions.length) {
+            showQuestion();
+            document.getElementById('nextBtn').disabled = true;
+        } else {
+            finishQuiz();
+        }
+    }
+
+    // المؤقت
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            timeLeft--;
+            updateTimerDisplay();
+
+            if (timeLeft <= 0) {
+                clearInterval(timerInterval);
+                finishQuiz();
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        document.getElementById('timer').textContent = 
+            `${minutes}:${seconds.toString().padStart(2, '0')}`;
+    }
+
+    // شريط التقدم
+    function updateProgress() {
+        const progress = ((currentQuestion + 1) / questions.length) * 100;
+        document.getElementById('progressBar').style.width = progress + '%';
+    }
+
+    // متغير لتحديث لوحة المتصدرين
+    let leaderboardInterval;
+
+    // إنهاء الاختبار
+    function finishQuiz() {
+        clearInterval(timerInterval);
+        
+        const endTime = new Date();
+        const timeTaken = Math.floor((endTime - startTime) / 1000);
+        
+        // حفظ النتيجة
+        saveResult(userName, score, timeTaken);
+
+        // عرض النتائج
+        document.querySelector('.quiz-screen').classList.remove('active');
+        document.querySelector('.results-screen').classList.add('active');
+
+        document.getElementById('finalScore').textContent = score;
+        
+        let message = '';
+        if (score === 10) message = '🎉 ممتاز! أنت خبير في كشف التصيد الإلكتروني!';
+        else if (score >= 8) message = '👏 رائع! لديك معرفة جيدة بالأمن السيبراني';
+        else if (score >= 6) message = '👍 جيد! ولكن يمكنك التحسن أكثر';
+        else if (score >= 4) message = '⚠️ مقبول، ينصح بالمزيد من التدريب';
+        else message = '❌ يجب تحسين مهاراتك في اكتشاف التصيد';
+        
+        document.getElementById('scoreMessage').textContent = message;
+
+        // عرض لوحة المتصدرين وبدء التحديث التلقائي
+        displayLeaderboard();
+        startLeaderboardAutoRefresh();
+    }
+
+    // بدء التحديث التلقائي للوحة المتصدرين
+    function startLeaderboardAutoRefresh() {
+        // تحديث كل 5 ثواني
+        leaderboardInterval = setInterval(() => {
+            displayLeaderboard();
+        }, 5000);
+    }
+
+    // إيقاف التحديث التلقائي
+    function stopLeaderboardAutoRefresh() {
+        if (leaderboardInterval) {
+            clearInterval(leaderboardInterval);
+            leaderboardInterval = null;
+        }
+    }
+
+    // حفظ النتيجة
+    function saveResult(name, score, time) {
+        let results = JSON.parse(localStorage.getItem('phishingResults') || '[]');
+        
+        results.push({
+            name: name,
+            score: score,
+            time: time,
+            date: new Date().toISOString()
+        });
+
+        // ترتيب حسب الدرجة ثم الوقت
+        results.sort((a, b) => {
+            if (b.score !== a.score) return b.score - a.score;
+            return a.time - b.time;
+        });
+
+        // الاحتفاظ بأفضل 50 نتيجة
+        results = results.slice(0, 50);
+
+        localStorage.setItem('phishingResults', JSON.stringify(results));
+    }
+
+    // عرض لوحة المتصدرين
+    function displayLeaderboard() {
+        const results = JSON.parse(localStorage.getItem('phishingResults') || '[]');
+        const tbody = document.getElementById('leaderboardBody');
+        
+        let html = '';
+        results.forEach((result, index) => {
+            const isCurrentUser = result.name === userName && 
+                                 result.score === score &&
+                                 index < 10; // فقط إذا كان ضمن أول 10
+            
+            const rankClass = index === 0 ? 'rank-1' : 
+                            index === 1 ? 'rank-2' : 
+                            index === 2 ? 'rank-3' : 'rank-other';
+            
+            const minutes = Math.floor(result.time / 60);
+            const seconds = result.time % 60;
+            const timeStr = `${minutes}:${seconds.toString().padStart(2, '0')}`;
+
+            html += `
+                <tr class="${isCurrentUser ? 'current-user' : ''}">
+                    <td><span class="rank-badge ${rankClass}">${index + 1}</span></td>
+                    <td>${result.name}</td>
+                    <td><strong>${result.score}/10</strong></td>
+                    <td>${timeStr}</td>
+                </tr>
+            `;
+        });
+
+        tbody.innerHTML = html || '<tr><td colspan="4">لا توجد نتائج بعد</td></tr>';
+    }
+
+    // إعادة الاختبار
+    function resetQuiz() {
+        // إيقاف التحديث التلقائي للوحة المتصدرين
+        stopLeaderboardAutoRefresh();
+        
+        currentQuestion = 0;
+        score = 0;
+        answers = [];
+        timeLeft = 600;
+        
+        document.querySelector('.results-screen').classList.remove('active');
+        document.querySelector('.welcome-screen').classList.add('active');
+        
+        document.getElementById('userName').value = '';
+    }
+</script>
+```
+
+</body>
+</html>
